@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>100 Días con Leo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    color: #4a0033;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 0.2em;
+  }
+
+  .heart {
+    color: #e91e63;
+    font-size: 3rem;
+    animation: beat 1.2s infinite;
+    display: inline-block;
+    margin-left: 0.3em;
+    cursor: default;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  #typed-text {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto 1.5em;
+    min-height: 120px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+  }
+
+  #counter {
+    font-weight: 700;
+    font-size: 2rem;
+    background: #fff1f8cc;
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 0 0 10px #e91e63aa;
+    user-select: none;
+    margin-bottom: 25px;
+  }
+
+  /* Corazones flotantes */
+
+  .floating-heart {
+    position: fixed;
+    font-size: 1.5rem;
+    color: #e91e63cc;
+    animation-name: floatUp;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-120vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>¡Feliz 100 Días, Leo! <span class="heart">❤️</span></h1>
+
+<div id="typed-text"></div>
+
+<div id="counter">Calculando...</div>
+
+<script>
+  // Efecto máquina de escribir
+  const text = `Desde que te conocí hace 100 días, cada momento ha sido especial.
+Aunque estemos lejos, siento que estás aquí conmigo.
+Esto es solo el comienzo de nuestra historia, y quiero seguir sumando días a tu lado.
+Gracias por ser parte de mi vida, Leo. 💖`;
+
+  const typedTextElement = document.getElementById('typed-text');
+  let index = 0;
+
+  function typeWriter() {
+    if (index < text.length) {
+      typedTextElement.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeWriter, 50);
+    }
+  }
+
+  typeWriter();
+
+  // Contador de días desde que se conocieron
+  const counterElement = document.getElementById('counter');
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - 100); // Hace 100 días desde hoy
+
+  function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate; // en milisegundos
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    counterElement.textContent = 
+      `Tiempo juntos: ${days} días, ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // Corazones flotantes
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+    heart.textContent = '❤️';
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+  setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
